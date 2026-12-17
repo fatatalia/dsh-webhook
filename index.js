@@ -180,6 +180,9 @@ export function apply(ctx, config) {
   ctx.effect(() => ctx.webServer.register({
     kind: "prefix",
     path: "/webhook",
+    // dsh 0.3.0 起 webserver 路由默认要求认证（省略 auth 即 required），这里显式放开；
+    // 认证由本插件自己的 Bearer token 常数时间比较（safeEqual）负责。
+    auth: "anonymous",
     handler: async (req, res) => {
       const send = (status, payload) => {
         res.writeHead(status, { "content-type": "application/json" });
